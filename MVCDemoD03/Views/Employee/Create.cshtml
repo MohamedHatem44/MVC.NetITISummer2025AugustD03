@@ -1,0 +1,43 @@
+﻿@model Employee
+
+<div class="d-flex justify-content-center">
+    <h1 class="text-success">Add New Employee</h1>
+</div>
+
+<br />
+<hr />
+<br />
+
+<form action="~/Employee/Create" method="post">
+
+    <div class="form-group">
+        <Label for="Name" class="form-label">Employee Name</Label>
+        <input type="text" name="Name" class="form-control" placeholder="Employee Name" id="Name" />
+    </div>
+
+    <div class="form-group mt-3">
+        <Label for="Age" class="form-label">Employee Age</Label>
+        <input type="number" name="Age" class="form-control" placeholder="Employee Age" id="Age" />
+    </div>
+
+    <div class="form-group mt-3">
+        <Label for="Salary" class="form-label">Employee Salary</Label>
+        <input type="number" name="Salary" class="form-control" placeholder="Employee Salary" id="Salary" />
+    </div>
+
+    <div class="form-group mt-3">
+        <Label for="DeptId" class="form-label">Department</Label>
+        <select name="DeptId" class="form-control">
+            @foreach (var item in ViewBag.departments)
+            {
+                <option value="@item.Value">@item.Text</option>
+            }
+        </select>
+    </div>
+
+    <div class="d-flex justify-content-center gap-3 my-5">
+        <input type="submit" value="Create" class="btn btn-success" />
+        <a href="~/Employee/Index" class="btn btn-secondary">Cancel</a>
+    </div>
+
+</form>

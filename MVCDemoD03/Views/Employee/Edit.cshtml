@@ -1,0 +1,48 @@
+﻿@model Employee
+
+<div class="d-flex justify-content-center">
+    <h1 class="text-success">Edit Employee</h1>
+</div>
+
+<br />
+<hr />
+<br />
+
+<form action="~/Employee/Edit" method="post">
+
+    <div class="form-group">
+        <input type="number" name="Id" class="form-control" value="@Model.Id" id="Id"  hidden/>
+    </div>
+
+    <div class="form-group">
+        <Label for="Name" class="form-label">Employee Name</Label>
+        <input type="text" name="Name" class="form-control" value="@Model.Name" id="Name" />
+    </div>
+
+    <div class="form-group mt-3">
+        <Label for="Age" class="form-label">Employee Age</Label>
+        <input type="number" name="Age" class="form-control" value="@Model.Age" id="Age" />
+    </div>
+
+    <div class="form-group mt-3">
+        <Label for="Salary" class="form-label">Employee Salary</Label>
+        <input type="number" name="Salary" class="form-control" value="@Model.Salary" id="Salary" />
+    </div>
+
+    <div class="form-group mt-3">
+        <Label for="DeptId" class="form-label">Department</Label>
+        <select name="DeptId" class="form-control">
+            <option value="@Model.DeptId">@Model.Department.DeptName</option>
+            @foreach (var item in ViewBag.departments)
+            {
+                <option value="@item.Value">@item.Text</option>
+            }
+        </select>
+    </div>
+
+    <div class="d-flex justify-content-center gap-3 my-5">
+        <input type="submit" value="Edit" class="btn btn-success" />
+        <a href="~/Employee/Index" class="btn btn-secondary">Cancel</a>
+    </div>
+
+</form>

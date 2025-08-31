@@ -1,0 +1,32 @@
+﻿@model IEnumerable<Department>
+
+<br />
+
+<div class="d-flex justify-content-center">
+    <h2 class="text-success">Departments Portal</h2>
+</div>
+
+<br />
+<hr />
+<br />
+
+
+<table class="table text-center">
+    <thead>
+        <tr>
+            <th scope="col">Department Id</th>
+            <th scope="col">Department Name</th>
+            <th scope="col">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <th scope="row">@item.DeptId</th>
+                <th scope="row">@item.DeptName</th>
+                <th scope="row"></th>
+            </tr>
+        }
+    </tbody>
+</table>
